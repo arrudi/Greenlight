@@ -49,7 +49,7 @@ def handler_excel(output: str | None, empty: bool) -> None:
     if current_requests.get("success") == True:
         requests_data = current_requests.get("data")
         #export_to_excel(requests_data, output)
-        export_to_xlsx(requests_data, output, LCON_REQUEST_COLUMNS, sheet_name="LCON Requests")
+        export_to_xlsx(requests_data, output, EXCEL_COLUMNS, sheet_name="LCON Requests")
 
         print(f"Exported {len(requests_data)} requests to Excel file: {output}")
 
@@ -63,7 +63,7 @@ def export_to_xlsx(data: list[dict[str, Any]], filename: str, columns: list[Colu
 
     _write_headers(ws, columns)
     _write_data(ws, data, columns)
-    _adjust_column_widths(ws, data, columns)
+    _apply_column_widths(ws, data, columns)
 
     ws.freeze_panes = "A2"  # Freeze the header row
     ws.auto_filter.ref = ws.dimensions  # Apply auto-filter to the entire data range
