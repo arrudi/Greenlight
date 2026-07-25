@@ -34,7 +34,7 @@ if __name__ == "__main__":
     check = get_request({"id": 40})
     print("get_request(40) -> ", check)
     print('------------')
-    lista = list_requests({'status': 'CANCELLED'})
+    lista = list_requests({'status': 'QUEUED'})
     print("list_requests() -> ", lista)
     print(len(lista.get("data")))
 
@@ -43,7 +43,7 @@ if __name__ == "__main__":
 
     revive = set_status({
         "id": 40,
-        "status": 'CALLBACK',
+        "status": 'COMPLETED',
         "forced": True,
     })
     print("set_status(40,QUEUED) -> ", revive)

@@ -243,9 +243,9 @@ def set_status(params: dict) -> dict:
     new_status = params.get("status")
     if new_status is None:
         return _fail("New status is required")
-    
-    # PENDING
-    # CHECK IF SELECTED STATUS IS VALID
+
+    if new_status not in [s.value for s in Status]:
+        return _fail(f"Invalid status: {new_status}")
 
     forced = params.get("forced")
     if forced is None:
