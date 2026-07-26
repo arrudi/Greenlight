@@ -43,7 +43,7 @@ def add_command_dump(subparsers: argparse._SubParsersAction) -> None:
 #
 # function to handle the time command calling core function get_time() and printing the result
 #
-def handler_excel(output: str | None, lines: int, empty: bool) -> None:
+def handler_excel(output: str | None, lines: int | None, empty: bool) -> None:
 
     # obtain current list to export to excel, if empty is True, it will create an empty list
     query = {
