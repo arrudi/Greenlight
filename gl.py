@@ -31,7 +31,8 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
- 
+
+    print(repr(args))
     handler = args.handler
     kwargs = vars(args)
     kwargs.pop("command")
@@ -41,6 +42,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    argv = "dump -o testin.xlsx".split()
-    #argv = None  # Uncomment this line to use command line arguments instead of the hardcoded argv
+    #argv = "dump -o testin.xlsx".split()
+    argv = None  # Uncomment this line to use command line arguments instead of the hardcoded argv
     sys.exit(main(argv))

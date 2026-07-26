@@ -35,8 +35,8 @@ def add_command_dump(subparsers: argparse._SubParsersAction) -> None:
 
     p = subparsers.add_parser("dump", help=doc)
     p.add_argument("-o", "--output", type=str, default="dump.xlsx", required=False, help="Output file")
-    p.add_argument( "-l", "--lines", type=int, default=-1, help="Nunber of lines to export, -1 for all")
-    p.add_argument( "--empty", action="store_true", default=False, help=argparse.SUPPRESS)
+    p.add_argument("-l", "--lines", type=int, default=-1, help="Nunber of lines to export, -1 for all")
+    p.add_argument("--empty", action="store_true", default=False, help=argparse.SUPPRESS)
     p.set_defaults(handler=handler_excel)
 
 
