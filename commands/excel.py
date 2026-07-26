@@ -50,7 +50,8 @@ def handler_excel(output: str | None, lines: int, empty: bool) -> None:
         #"status": "QUEUED",
         "limit": lines,
         }
-     
+
+    print(f"LINES = {lines}, EMPTY = {empty}")
     current_requests = list_requests(query) if not empty else {"success": True, "data": []}
 
     if current_requests.get("success") == True:
@@ -152,10 +153,10 @@ ID_COLUMN = "id"
 DATETIME_COLUMNS = {"last_attempt_time", "last_check_time", "response_date", "created_at", "updated_at"}
 
 HEADERS_COLORS = {
-    "default": ("E20074", "FFFFFF"),  #First is background, second if font
+    "default": ("E20074", "000000"),  #First is background, second if font
     "main": ("000000", "FFFFFF"),
-    "mandatory": ("E20074", "000000"),  #First is background, second if font
-    "optional": ("FFFFFF", "000000"),
+    "mandatory": ("E20074", "FFFFFF"),  #First is background, second if font
+    "optional": ("DBA2BB", "FFFFFF"),
 }
 
 EXCEL_COLUMNS = [
