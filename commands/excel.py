@@ -35,6 +35,7 @@ def add_command_dump(subparsers: argparse._SubParsersAction) -> None:
 
     p = subparsers.add_parser("dump", help=doc)
     p.add_argument("-o", "--output", type=str, default="dump.xlsx", required=False, help="Output file")
+    p.add_argument( "-l", "--lines", type=int, default=-1, help="Nunber of lines to export, -1 for all")
     p.add_argument( "--empty", action="store_true", default=False, help=argparse.SUPPRESS)
     p.set_defaults(handler=handler_excel)
 
@@ -42,12 +43,12 @@ def add_command_dump(subparsers: argparse._SubParsersAction) -> None:
 #
 # function to handle the time command calling core function get_time() and printing the result
 #
-def handler_excel(output: str | None, empty: bool) -> None:
+def handler_excel(output: str | None, lines: int, empty: bool) -> None:
 
     # obtain current list to export to excel, if empty is True, it will create an empty list
     query = {
         #"status": "QUEUED",
-        "limit": -1,
+        "limit": lines,
         }
      
     current_requests = list_requests(query) if not empty else {"success": True, "data": []}
@@ -79,9 +80,12 @@ def export_to_xlsx(data: list[dict[str, Any]], filename: str, columns: list[Colu
 
 def _write_headers(ws: Worksheet, columns: list[ColumnSpec]) -> None:
     for col_idx, col_spec in enumerate(columns, start=1):
+        background_color, font_color = HEADERS_COLORS.get(col_spec.color, HEADERS_COLORS["default"])
         cell = ws.cell(row=1, column=col_idx, value=col_spec.header)
-        cell.font = HEADER_FONT
-        cell.fill = HEADER_FILL
+        #cell.font = HEADER_FONT
+        cell.font = Font(name=FONT_NAME, size=11, bold=True, color=font_color)
+        #cell.fill = HEADER_FILL
+        cell.fill = PatternFill(fill_type="solid", start_color=background_color, end_color=background_color)
         cell.alignment = HEADER_ALIGNMENT
         cell.border = CELL_BORDER
 
@@ -138,6 +142,7 @@ def _apply_column_widths(ws: Worksheet, rows: list[dict[str, Any]], columns: lis
 class ColumnSpec:
     key: str
     header: str
+    color: Optional[str] = None
     number_format: Optional[str] = None
     width: Optional[float] = None
     alignment: Optional[str] = None
@@ -145,27 +150,35 @@ class ColumnSpec:
 
 ID_COLUMN = "id"
 DATETIME_COLUMNS = {"last_attempt_time", "last_check_time", "response_date", "created_at", "updated_at"}
+
+HEADERS_COLORS = {
+    "default": ("E20074", "FFFFFF"),  #First is background, second if font
+    "main": ("000000", "FFFFFF"),
+    "mandatory": ("E20074", "000000"),  #First is background, second if font
+    "optional": ("FFFFFF", "000000"),
+}
+
 EXCEL_COLUMNS = [
-    ColumnSpec(key="id",                  header="ID",                   alignment="center"),
-    ColumnSpec(key="lcon_name",           header="LCON Name",            width=22),
-    ColumnSpec(key="phone_number",        header="Phone Number",         width=16, alignment="center", number_format="@"),
-    ColumnSpec(key="address",             header="Address",              width=35, wrap_text=True),
-    ColumnSpec(key="template_id",         header="Template ID",          width=18),
-    ColumnSpec(key="template_vars",       header="Template Vars",        width=35, wrap_text=True),
-    ColumnSpec(key="message_type",        header="Message Type",         alignment="center"),
-    ColumnSpec(key="status",              header="Status",               alignment="center"),
-    ColumnSpec(key="max_attempts",        header="Max Attempts",         alignment="center"),
-    ColumnSpec(key="attempt_count",       header="Attempt Count",        alignment="center"),
-    ColumnSpec(key="retry_interval_hours", header="Retry Interval (hrs)", alignment="center"),
-    ColumnSpec(key="twilio_message_sid",  header="Twilio SID",           width=36, number_format="@"),
-    ColumnSpec(key="channel_used",        header="Channel Used",         alignment="center"),
-    ColumnSpec(key="last_attempt_time",   header="Last Attempt",         width=18, number_format="yyyy-mm-dd hh:mm:ss", alignment="center"),
-    ColumnSpec(key="last_check_time",     header="Last Check",           width=18, number_format="yyyy-mm-dd hh:mm:ss", alignment="center"),
-    ColumnSpec(key="response_body",       header="Response Body",        width=35, wrap_text=True),
-    ColumnSpec(key="response_date",       header="Response Date",        width=18, number_format="yyyy-mm-dd hh:mm:ss", alignment="center"),
-    ColumnSpec(key="error_message",       header="Error Message",        width=35, wrap_text=True),
-    ColumnSpec(key="created_at",          header="Created At",           width=18, number_format="yyyy-mm-dd hh:mm:ss", alignment="center"),
-    ColumnSpec(key="updated_at",          header="Updated At",           width=18, number_format="yyyy-mm-dd hh:mm:ss", alignment="center"),
+    ColumnSpec(key="id",                  header="ID",              color="main",       width=13, alignment="center"),
+    ColumnSpec(key="lcon_name",           header="LCON Name",       color="mandatory",  width=22),
+    ColumnSpec(key="phone_number",        header="Phone Number",    color="mandatory",  width=16, alignment="center", number_format="@"),
+    ColumnSpec(key="address",             header="Address",         color="mandatory",  width=35, wrap_text=True),
+    ColumnSpec(key="template_id",         header="Template ID",     color="mandatory",  width=18),
+    ColumnSpec(key="template_vars",       header="Template Vars",   color="mandatory",  width=35, wrap_text=True),
+    ColumnSpec(key="message_type",        header="Message Type",    color="mandatory",  alignment="center"),
+    ColumnSpec(key="status",              header="Status",          color="optional",   alignment="center"),
+    ColumnSpec(key="max_attempts",        header="Max Attempts",    color="optional",   alignment="center"),
+    ColumnSpec(key="attempt_count",       header="Attempt Count",   color="optional",   alignment="center"),
+    ColumnSpec(key="retry_interval_hours", header="Retry Interval (hrs)", color="optional", alignment="center"),
+    ColumnSpec(key="twilio_message_sid",  header="Twilio SID",      color="optional",   width=36, number_format="@"),
+    ColumnSpec(key="channel_used",        header="Channel Used",    color="optional",   alignment="center"),
+    ColumnSpec(key="last_attempt_time",   header="Last Attempt",    color="optional",   width=18, number_format="yyyy-mm-dd hh:mm:ss", alignment="center"),
+    ColumnSpec(key="last_check_time",     header="Last Check",      color="optional",   width=18, number_format="yyyy-mm-dd hh:mm:ss", alignment="center"),
+    ColumnSpec(key="response_body",       header="Response Body",   color="optional",   width=35, wrap_text=True),
+    ColumnSpec(key="response_date",       header="Response Date",   color="optional",   width=18, number_format="yyyy-mm-dd hh:mm:ss", alignment="center"),
+    ColumnSpec(key="error_message",       header="Error Message",   color="optional",   width=35, wrap_text=True),
+    ColumnSpec(key="created_at",          header="Created At",      color="optional",   width=18, number_format="yyyy-mm-dd hh:mm:ss", alignment="center"),
+    ColumnSpec(key="updated_at",          header="Updated At",      color="optional",   width=18, number_format="yyyy-mm-dd hh:mm:ss", alignment="center"),
 ]
  
 #

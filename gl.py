@@ -41,4 +41,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    argv = "dump -o testin.xlsx".split()
+    #argv = None  # Uncomment this line to use command line arguments instead of the hardcoded argv
+    sys.exit(main(argv))
