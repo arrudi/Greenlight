@@ -45,8 +45,10 @@ def add_command_dump(subparsers: argparse._SubParsersAction) -> None:
 def handler_excel(output: str | None, empty: bool) -> None:
 
     # obtain current list to export to excel, if empty is True, it will create an empty list
-    query = {"status": "QUEUED",
-             "limit": -1,}
+    query = {
+        #"status": "QUEUED",
+        "limit": -1,
+        }
      
     current_requests = list_requests(query) if not empty else {"success": True, "data": []}
 
