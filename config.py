@@ -11,6 +11,12 @@ load_dotenv()
 
 
 class Config:
+
+    #
+    # --- General ------------------------------------------------------
+    PREFIX = os.environ.get("PREFIX", "GLI")
+    ID_LENGTH = int(os.environ.get("ID_LENGTH", "8"))
+    
     # --- Twilio ------------------------------------------------------
     TWILIO_ACCOUNT_SID = os.environ.get("TWILIO_ACCOUNT_SID")
     TWILIO_AUTH_TOKEN = os.environ.get("TWILIO_AUTH_TOKEN")

@@ -4,8 +4,8 @@ from __future__ import annotations
 import argparse
 import inspect
 import sys
-from handlers.time import add_command_time
-from handlers.excel import add_command_template, add_command_dump
+from commands.time import add_command_time
+from commands.excel import add_command_template, add_command_dump
 from core.requests import get_time
 
 

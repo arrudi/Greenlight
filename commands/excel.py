@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, Optional
 from core.requests import list_requests
+from core.utils import id_to_string
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
@@ -44,7 +45,10 @@ def add_command_dump(subparsers: argparse._SubParsersAction) -> None:
 def handler_excel(output: str | None, empty: bool) -> None:
 
     # obtain current list to export to excel, if empty is True, it will create an empty list
-    current_requests = list_requests({'status': 'QUEUED'}) if not empty else {"success": True, "data": []}
+    query = {"status": "QUEUED",
+             "limit": -1,}
+     
+    current_requests = list_requests(query) if not empty else {"success": True, "data": []}
 
     if current_requests.get("success") == True:
         requests_data = current_requests.get("data")
@@ -86,9 +90,15 @@ def _write_headers(ws: Worksheet, columns: list[ColumnSpec]) -> None:
 def _write_data(ws: Worksheet, data: list[dict[str, Any]], columns: list[ColumnSpec]) -> None:
     for row_idx, row_data in enumerate(data, start=2):
         for col_idx, col_spec in enumerate(columns, start=1):
+        
             value = row_data.get(col_spec.key)
+
+            if col_spec.key == ID_COLUMN:
+                value = id_to_string(value)
+
             if col_spec.key in DATETIME_COLUMNS:
                 value = _parse_sqlite_datetime(value)
+
             cell = ws.cell(row=row_idx, column=col_idx, value=value)
 
             if col_spec.number_format:
@@ -131,6 +141,7 @@ class ColumnSpec:
     alignment: Optional[str] = None
     wrap_text: bool = False
 
+ID_COLUMN = "id"
 DATETIME_COLUMNS = {"last_attempt_time", "last_check_time", "response_date", "created_at", "updated_at"}
 EXCEL_COLUMNS = [
     ColumnSpec(key="id",                  header="ID",                   alignment="center"),
@@ -160,7 +171,7 @@ EXCEL_COLUMNS = [
 #
 FONT_NAME = "Arial"
 HEADER_FONT = Font(name=FONT_NAME, size=11, bold=True, color="FFFFFF")
-HEADER_FILL = PatternFill(fill_type="solid", start_color="4472C4", end_color="4472C4")
+HEADER_FILL = PatternFill(fill_type="solid", start_color="E20074", end_color="E20074")
 HEADER_ALIGNMENT = Alignment(horizontal="center", vertical="center")
 BODY_FONT = Font(name=FONT_NAME, size=11)
 THIN = Side(style="thin", color="D9D9D9")
