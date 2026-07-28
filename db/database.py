@@ -10,6 +10,7 @@ from config import Config
 _SCHEMA_TEMPLATE = """
 CREATE TABLE IF NOT EXISTS lcon_requests (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    own_id TEXT,
     lcon_name TEXT NOT NULL,
     phone_number TEXT NOT NULL,          -- E.164, e.g. +15551234567
     address TEXT NOT NULL,

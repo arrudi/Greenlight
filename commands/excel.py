@@ -22,6 +22,7 @@ def add_command_template(subparsers: argparse._SubParsersAction) -> None:
 
     p = subparsers.add_parser("template", help=doc)
     p.add_argument("-o", "--output", type=str, default="template.xlsx", required=False, help="Output file")
+    p.add_argument("-l", "--lines", type=int, default=-1, help=argparse.SUPPRESS)
     p.add_argument( "--empty", action="store_true", default=True, help=argparse.SUPPRESS)
     p.set_defaults(handler=handler_excel)
 
@@ -56,22 +57,23 @@ def handler_excel(output: str | None, lines: int | None, empty: bool) -> None:
 
     if current_requests.get("success") == True:
         requests_data = current_requests.get("data")
-        #export_to_excel(requests_data, output)
-        export_to_xlsx(requests_data, output, EXCEL_COLUMNS, sheet_name="LCON Requests")
+        export_to_xlsx(requests_data, output, EXCEL_COLUMNS, sheet_name="LCON Requests", empty=empty)
 
         print(f"Exported {len(requests_data)} requests to Excel file: {output}")
 
 
 
-def export_to_xlsx(data: list[dict[str, Any]], filename: str, columns: list[ColumnSpec], sheet_name: str = "Sheet1") -> None:
+def export_to_xlsx(data: list[dict[str, Any]], filename: str, columns: list[ColumnSpec], sheet_name: str = "Sheet1", empty: bool=False) -> None:
 
     wb = Workbook()
     ws: Worksheet = wb.active
     ws.title = sheet_name
 
-    _write_headers(ws, columns)
-    _write_data(ws, data, columns)
-    _apply_column_widths(ws, data, columns)
+    _write_headers(ws, columns, empty)
+    if not empty:
+        _write_data(ws, data, columns)
+
+    _apply_column_widths(ws, data, columns, empty)
 
     ws.freeze_panes = "A2"  # Freeze the header row
     ws.auto_filter.ref = ws.dimensions  # Apply auto-filter to the entire data range
@@ -79,10 +81,19 @@ def export_to_xlsx(data: list[dict[str, Any]], filename: str, columns: list[Colu
     wb.save(filename)
 
 
-def _write_headers(ws: Worksheet, columns: list[ColumnSpec]) -> None:
+TEMPLATE_COLUMNS_COUNT = 12  # Number of columns in the template, used to skip the last columns when empty is Tru
+
+def _write_headers(ws: Worksheet, columns: list[ColumnSpec], empty: bool) -> None:
+
     for col_idx, col_spec in enumerate(columns, start=1):
+
+        # I dont like it but still need to figure out how
+        column_index = col_idx - 1 if empty else col_idx
+        if empty and (column_index >= TEMPLATE_COLUMNS_COUNT or column_index < 1):
+            continue  # Skip the last columns if empty is True
+
         background_color, font_color = HEADERS_COLORS.get(col_spec.color, HEADERS_COLORS["default"])
-        cell = ws.cell(row=1, column=col_idx, value=col_spec.header)
+        cell = ws.cell(row=1, column=column_index, value=col_spec.header)
         #cell.font = HEADER_FONT
         cell.font = Font(name=FONT_NAME, size=11, bold=True, color=font_color)
         #cell.fill = HEADER_FILL
@@ -120,8 +131,11 @@ def _write_data(ws: Worksheet, data: list[dict[str, Any]], columns: list[ColumnS
 
 
 
-def _apply_column_widths(ws: Worksheet, rows: list[dict[str, Any]], columns: list[ColumnSpec]) -> None:
+def _apply_column_widths(ws: Worksheet, rows: list[dict[str, Any]], columns: list[ColumnSpec], empty: bool=False) -> None:
     for col_idx, spec in enumerate(columns, start=1):
+
+        if empty and col_idx > TEMPLATE_COLUMNS_COUNT:
+            break  # Skip the last columns if empty is True
         letter = get_column_letter(col_idx)
         if spec.width is not None:
             ws.column_dimensions[letter].width = spec.width
@@ -161,6 +175,7 @@ HEADERS_COLORS = {
 
 EXCEL_COLUMNS = [
     ColumnSpec(key="id",                  header="ID",              color="main",       width=13, alignment="center"),
+    ColumnSpec(key="own_id",              header="Own ID",          color="optional",   width=15),
     ColumnSpec(key="lcon_name",           header="LCON Name",       color="mandatory",  width=22),
     ColumnSpec(key="phone_number",        header="Phone Number",    color="mandatory",  width=16, alignment="center", number_format="@"),
     ColumnSpec(key="address",             header="Address",         color="mandatory",  width=35, wrap_text=True),

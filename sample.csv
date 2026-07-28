@@ -1,0 +1,51 @@
+;LCON_name;Phone number;Address;Template ID;Template Vars;Message Type
+;Alex Morgan;”+12025550100”;“101 Maple Grove Lane, Fairview, NJ 07022, USA”;install_confirmation;;sms
+;Sophia Bennett;”+447700900101”;“24 Willow Road, London SW1A 1AA, United Kingdom”;install_confirmation;;whatsapp
+;Liam Carter;”+4915110000102”;“Berliner Strasse 42, 10115 Berlin, Germany”;install_confirmation;;sms
+;Emma Collins;”+34600000103”;“Calle de Alcala 85, 28009 Madrid, Spain”;install_confirmation;;whatsapp
+;Noah Mitchell;”+33600000104”;“18 Rue des Fleurs, 75008 Paris, France”;install_confirmation;;sms
+;Olivia Parker;”+393200000105”;“Via Roma 27, 20121 Milan, Italy”;install_confirmation;;whatsapp
+;Ethan Brooks;”+31600000106”;“Keizersgracht 112, 1015 CV Amsterdam, Netherlands”;install_confirmation;;sms
+;Ava Richardson;”+32470000107”;“Avenue Louise 95, 1050 Brussels, Belgium”;install_confirmation;;whatsapp
+;Mason Turner;”+41790000108”;“Bahnhofstrasse 44, 8001 Zurich, Switzerland”;install_confirmation;;sms
+;Isabella Hayes;”+43660000109”;“Mariahilfer Strasse 61, 1060 Vienna, Austria”;install_confirmation;;whatsapp
+;Lucas Foster;”+351910000110”;“Avenida da Liberdade 120, 1250-096 Lisbon, Portugal”;install_confirmation;;sms
+;Mia Sullivan;”+353850000111”;“17 River Street, Dublin D02 XY12, Ireland”;install_confirmation;;whatsapp
+;James Cooper;”+61400000112”;“52 Harbour View Road, Sydney NSW 2000, Australia”;install_confirmation;;sms
+;Charlotte Reed;”+64210000113”;“84 Queen Street, Auckland 1010, New Zealand”;install_confirmation;;whatsapp
+;Benjamin Ward;”+819000001114”;“3-12 Sakura Avenue, Shinjuku, Tokyo 160-0022, Japan”;install_confirmation;;sms
+;Amelia Hughes;”+6590000115”;“21 Marina View, Singapore 018987, Singapore”;install_confirmation;;whatsapp
+;Henry Price;”+5511900000116”;“Rua das Palmeiras 88, Sao Paulo SP 01310-100, Brazil”;install_confirmation;;sms
+;Harper Kelly;”+525500001117”;“Avenida Reforma 240, Ciudad de Mexico 06600, Mexico”;install_confirmation;;whatsapp
+;Alexander Ross;”+5491100000118”;“Calle Florida 310, Buenos Aires C1005, Argentina”;install_confirmation;;sms
+;Evelyn Murphy;”+56900000119”;“Avenida Providencia 1450, Santiago 7500000, Chile”;install_confirmation;;whatsapp
+;Daniel Peterson;”+27820000120”;“15 Mandela Square, Johannesburg 2196, South Africa”;install_confirmation;;sms
+;Abigail Cox;”+971500000121”;“27 Marina Walk, Dubai, United Arab Emirates”;install_confirmation;;whatsapp
+;Matthew Bailey;”+919000000122”;“42 Park Street, Bengaluru 560001, India”;install_confirmation;;sms
+;Ella Howard;”+48500000123”;“Ul. Kwiatowa 18, 00-001 Warsaw, Poland”;install_confirmation;;whatsapp
+;Jackson Gray;”+46700000124”;“Drottninggatan 55, 111 21 Stockholm, Sweden”;install_confirmation;;sms
+;Scarlett James;”+4790000125”;“Karl Johans Gate 32, 0159 Oslo, Norway”;install_confirmation;;whatsapp
+;Sebastian Watson;”+4520000126”;“Nyhavn 41, 1051 Copenhagen, Denmark”;install_confirmation;;sms
+;Grace Wood;”+358400000127”;“Mannerheimintie 22, 00100 Helsinki, Finland”;install_confirmation;;whatsapp
+;David Barnes;”+420700000128”;“Vaclavske Namesti 16, 110 00 Prague, Czechia”;install_confirmation;;sms
+;Chloe Sanders;”+30210000129”;“Ermou Street 73, 10563 Athens, Greece”;install_confirmation;;whatsapp
+;Joseph Bennett;”+905300001130”;“Istiklal Avenue 105, 34433 Istanbul, Turkey”;install_confirmation;;sms
+;Lily Henderson;”+972500001131”;“18 Rothschild Boulevard, Tel Aviv 6688101, Israel”;install_confirmation;;whatsapp
+;Samuel Coleman;”+14165550132”;“125 King Street West, Toronto ON M5H 1J9, Canada”;install_confirmation;;sms
+;Zoey Jenkins;”+12025550133”;“510 Rolling Hills Road, Arlington, VA 22201, USA”;install_confirmation;;whatsapp
+;Owen Perry;”+447700900134”;“36 Market Street, Manchester M1 1PW, United Kingdom”;install_confirmation;;sms
+;Hannah Powell;”+4915110000135”;“Hauptstrasse 74, 60313 Frankfurt, Germany”;install_confirmation;;whatsapp
+;Wyatt Long;”+34600000136”;“Passeig de Gracia 91, 08008 Barcelona, Spain”;install_confirmation;;sms
+;Nora Patterson;”+33600000137”;“44 Boulevard Victor Hugo, 06000 Nice, France”;install_confirmation;;whatsapp
+;John Flores;”+393200000138”;“Via Garibaldi 56, 00186 Rome, Italy”;install_confirmation;;sms
+;Layla Washington;”+31600000139”;“Coolsingel 81, 3012 AE Rotterdam, Netherlands”;install_confirmation;;whatsapp
+;Leo Butler;”+32470000140”;“Meir 108, 2000 Antwerp, Belgium”;install_confirmation;;sms
+;Victoria Simmons;”+41790000141”;“Rue du Rhone 67, 1204 Geneva, Switzerland”;install_confirmation;;whatsapp
+;Julian Bryant;”+43660000142”;“Getreidegasse 31, 5020 Salzburg, Austria”;install_confirmation;;sms
+;Penelope Griffin;”+351910000143”;“Rua de Santa Catarina 205, 4000-450 Porto, Portugal”;install_confirmation;;whatsapp
+;Isaac Russell;”+353850000144”;“28 Patrick Street, Cork T12 AB34, Ireland”;install_confirmation;;sms
+;Aria Diaz;”+61400000145”;“91 Collins Street, Melbourne VIC 3000, Australia”;install_confirmation;;whatsapp
+;Gabriel Hayes;”+64210000146”;“62 Lambton Quay, Wellington 6011, New Zealand”;install_confirmation;;sms
+;Stella Myers;”+819000001147”;“2-8 Umeda Street, Kita-ku, Osaka 530-0001, Japan”;install_confirmation;;whatsapp
+;Anthony Ford;”+6590000148”;“38 Orchard Road, Singapore 238839, Singapore”;install_confirmation;;sms
+;Lucy Hamilton;”+5511900000149”;“Avenida Atlantica 520, Rio de Janeiro RJ 22010-000, Brazil”;install_confirmation;;whatsapp

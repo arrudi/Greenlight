@@ -4,9 +4,12 @@ from __future__ import annotations
 import argparse
 import inspect
 import sys
+from commands.dbinfo import add_command_dbinfo
 from commands.time import add_command_time
 from commands.excel import add_command_template, add_command_dump
+from commands.load import add_command_load
 from core.requests import get_time
+from db.database import init_db
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -21,14 +24,18 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     # insert available commands here
+    add_command_dbinfo(subparsers)
     add_command_time(subparsers)
     add_command_template(subparsers)
     add_command_dump(subparsers)
+    add_command_load(subparsers)
  
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
+
+    init_db()  # Ensure the database is initialized before processing any commands
     parser = build_parser()
     args = parser.parse_args(argv)
 

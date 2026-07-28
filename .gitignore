@@ -1,6 +1,5 @@
 .venv/
-data/
-greenlight.db
+data/greenlight.db
 lcon.log
 .env
 **/__pycache__/
