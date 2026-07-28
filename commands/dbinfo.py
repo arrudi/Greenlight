@@ -1,6 +1,8 @@
 import argparse
 import sqlite3
 from db.database import get_connection
+from core.requests import list_requests
+from core.status import Status
 
 
 #
@@ -53,15 +55,28 @@ def handler_dbinfo() -> None:
 
         print("=" * 80)
         print(f"SQLite table: {TABLE_NAME}")
-        print("=" * 80)
+        print("-" * 80)
         print(f"Allocated database:     {_format_bytes(database_size)}")
         print(f"Approximate table size: {_format_bytes(table_size)}")
         print(f"Number of rows:         {row_count:,}")
         print(f"Number of columns:      {len(columns)}")
         print(f"Primary key:            {', '.join(primary_key_columns) or 'None'}")
-        print("\nCREATE statement")
+        print("=" * 80)
+        print("Status:")
+
+        rows = list_requests({"limit": -1})
+
+        if rows.get("success") == True:
+            rows = rows.get("data", [])
+        else:
+            print("Failed to retrieve rows from the database. Error:", rows.get("error"))
+            return
+
+        for status in  Status:
+            count = sum(1 for item in rows if item.get("status") == status.value)       
+            print(f" - {status.value}: {count} rows")
         print("-" * 80)
-        print(create_statement)
+
 
 
 
@@ -79,3 +94,5 @@ def _format_bytes(size: int | None) -> str:
         value /= 1024
 
     return f"{size:,} B"
+
+

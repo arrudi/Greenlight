@@ -2,6 +2,7 @@ from __future__ import annotations
 import argparse
 import inspect
 from dataclasses import dataclass
+from copy import copy
 from datetime import datetime
 from typing import Any, Optional
 from core.requests import list_requests
@@ -52,7 +53,6 @@ def handler_excel(output: str | None, lines: int | None, empty: bool) -> None:
         "limit": lines,
         }
 
-    print(f"LINES = {lines}, EMPTY = {empty}")
     current_requests = list_requests(query) if not empty else {"success": True, "data": []}
 
     if current_requests.get("success") == True:
@@ -81,26 +81,28 @@ def export_to_xlsx(data: list[dict[str, Any]], filename: str, columns: list[Colu
     wb.save(filename)
 
 
-TEMPLATE_COLUMNS_COUNT = 12  # Number of columns in the template, used to skip the last columns when empty is Tru
+TEMPLATE_COLUMNS_COUNT = 13  # Number of columns in the template, used to skip the last columns when empty is Tru
 
 def _write_headers(ws: Worksheet, columns: list[ColumnSpec], empty: bool) -> None:
 
     for col_idx, col_spec in enumerate(columns, start=1):
 
         # I dont like it but still need to figure out how
-        column_index = col_idx - 1 if empty else col_idx
-        if empty and (column_index >= TEMPLATE_COLUMNS_COUNT or column_index < 1):
+        if empty and col_idx >= TEMPLATE_COLUMNS_COUNT:
             continue  # Skip the last columns if empty is True
 
         background_color, font_color = HEADERS_COLORS.get(col_spec.color, HEADERS_COLORS["default"])
-        cell = ws.cell(row=1, column=column_index, value=col_spec.header)
-        #cell.font = HEADER_FONT
+        cell = ws.cell(row=1, column=col_idx, value=col_spec.header)
         cell.font = Font(name=FONT_NAME, size=11, bold=True, color=font_color)
-        #cell.fill = HEADER_FILL
         cell.fill = PatternFill(fill_type="solid", start_color=background_color, end_color=background_color)
         cell.alignment = HEADER_ALIGNMENT
         cell.border = CELL_BORDER
 
+    error = ws.cell(row=1, column=TEMPLATE_COLUMNS_COUNT, value="Error Message")
+    error.font = copy(ws.cell(row=1, column=1).font)
+    error.fill = copy(ws.cell(row=1, column=1).fill)
+    error.alignment = copy(ws.cell(row=1, column=1).alignment)
+    error.border = copy(ws.cell(row=1, column=1).border)    
     ws.row_dimensions[1].height = 20  # Set header row height
 
 
@@ -174,7 +176,7 @@ HEADERS_COLORS = {
 }
 
 EXCEL_COLUMNS = [
-    ColumnSpec(key="id",                  header="ID",              color="main",       width=13, alignment="center"),
+    ColumnSpec(key="id",                  header="ID",              color="main",       width=13),
     ColumnSpec(key="own_id",              header="Own ID",          color="optional",   width=15),
     ColumnSpec(key="lcon_name",           header="LCON Name",       color="mandatory",  width=22),
     ColumnSpec(key="phone_number",        header="Phone Number",    color="mandatory",  width=16, alignment="center", number_format="@"),

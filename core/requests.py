@@ -98,8 +98,8 @@ def get_request(params: dict) -> dict:
 # =======================================================================
 def list_requests(params: dict) -> dict:
 
-    # Optional: status, phone_number, limit (default 100)
-    _DEFAULT_LIST_REQUESTS = 100
+    # Optional: status, phone_number, limit (default all)
+    _DEFAULT_LIST_REQUESTS = -1
     clauses, values = [], []
 
     if params.get("status"):
@@ -171,11 +171,12 @@ def create_request(params: dict) -> dict:
         cur = conn.execute(
             """
             INSERT INTO lcon_requests
-                (lcon_name, phone_number, address, template_id, template_vars,
+                (own_id, lcon_name, phone_number, address, template_id, template_vars,
                  message_type, status, max_attempts, retry_interval_hours)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
+                params["own_id"],
                 params["lcon_name"],
                 params["phone_number"],
                 params["address"],

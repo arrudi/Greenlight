@@ -39,7 +39,6 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
-    print(repr(args))
     handler = args.handler
     kwargs = vars(args)
     kwargs.pop("command")
